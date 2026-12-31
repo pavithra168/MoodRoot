@@ -83,14 +83,7 @@ components/     Shared UI
 assets/         Images, fonts and animations
 ```
 
-## 👩‍💻 Team
 
-| Name | Role |
-| --- | --- |
-| Kalyani J | IoT Expert |
-| Pavithra Praveen | Chatbot Engineer |
-| Yahin Anish Simon | Backend Engineer |
-| Mereena George | Mobile App Developer |
 
 ---
 
