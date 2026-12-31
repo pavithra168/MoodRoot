@@ -18,7 +18,7 @@ MoodRoot is an IoT plant-care app that shows how your plant is doing in real tim
 - **Offline alerts:** get an in-app notification when the device stops sending data.
 - **Petal, the plant care assistant:** look up watering, sunlight and fertilizer tips from a built-in plant library.
 
-## 🔄 How it works
+##  How it works
 
 ```mermaid
 flowchart LR
