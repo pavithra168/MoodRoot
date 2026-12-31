@@ -1,50 +1,97 @@
-# Welcome to your Expo app 👋
+# 🌱 MoodRoot
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+### Your plants can't talk. Their roots can.
 
-## Get started
+MoodRoot is an IoT plant-care app that shows how your plant is doing in real time. It reads sensor data from Firebase, flags when conditions drift, and lets you set the thresholds from your phone.
 
-1. Install dependencies
+![Expo](https://img.shields.io/badge/Expo-54-000020?logo=expo)
+![React Native](https://img.shields.io/badge/React_Native-0.81-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-Realtime_DB-FFCA28?logo=firebase&logoColor=black)
 
-   ```bash
-   npm install
-   ```
+## ✨ Features
 
-2. Start the app
+- **Live vitals:** gauges for soil moisture, temperature, humidity and pH.
+- **Short-term averages:** readings smoothed over recent samples.
+- **Your thresholds:** sliders for soil moisture and temperature, synced to Firebase.
+- **Motor status:** see whether the irrigation relay is active.
+- **Offline alerts:** get an in-app notification when the device stops sending data.
+- **Petal, the plant care assistant:** look up watering, sunlight and fertilizer tips from a built-in plant library.
 
-   ```bash
-   npx expo start
-   ```
+## 🔄 How it works
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```mermaid
+flowchart LR
+    A[Sensors + controller] -->|readings, relay status| B[(Firebase Realtime DB)]
+    B -->|live updates| C[MoodRoot app]
+    C -->|thresholds| B
+    B --> A
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+The device firmware is not part of this repository.
 
-## Learn more
+## 🛠 Tech stack
 
-To learn more about developing your project with Expo, look at the following resources:
+Expo, React Native, TypeScript, Expo Router, Firebase and React Native SVG.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## 🚀 Getting started
 
-## Join the community
+You need Node.js 20.19 or newer, plus Android Studio or Xcode. The app uses native Firebase modules, so it needs a development build rather than Expo Go.
 
-Join our community of developers creating universal apps.
+```bash
+git clone https://github.com/kalyani0004/Plant-Mood-Monitor.git
+cd Plant-Mood-Monitor
+npm install
+npx expo run:android   # or: npx expo run:ios
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### Firebase setup
+
+To use your own project, replace the config in:
+
+- `app/(tabs)/firebaseConfig.js`
+- `src/firebase/init.tsx`
+- `google-services.json` and `GoogleService-Info.plist`
+
+### Data format
+
+The app reads from the `sensor_data` node:
+
+```json
+{
+  "sensor_data": {
+    "soil_moisture": 45,
+    "temperature": 28,
+    "humidity": 65,
+    "ph": 6.8,
+    "relay_status": "OFF",
+    "moisture_threshold": 50,
+    "temperature_threshold": 30
+  }
+}
+```
+
+## 📁 Project structure
+
+```
+app/            Screens and navigation
+  home.tsx      Live dashboard
+  ChatBot.tsx   Petal assistant
+  page/         Profile, About, Contact, FAQ
+src/firebase/   Auth, database and storage helpers
+components/     Shared UI
+assets/         Images, fonts and animations
+```
+
+## 👩‍💻 Team
+
+| Name | Role |
+| --- | --- |
+| Kalyani J | IoT Expert |
+| Pavithra Praveen | Chatbot Engineer |
+| Yahin Anish Simon | Backend Engineer |
+| Mereena George | Mobile App Developer |
+
+---
+
+*Grown with care. 🌿*
